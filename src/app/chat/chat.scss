@@ -1,0 +1,149 @@
+// chat.scss
+
+.messenger-container {
+  width: 100%;
+  max-width: 500px; // ความกว้างสูงสุด (ปรับได้)
+  margin: 20px auto;
+  border: 1px solid #ddd;
+  border-radius: 10px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  height: 600px; // ความสูงของหน้าต่างแชท
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.1);
+  font-family: Helvetica, Arial, sans-serif;
+}
+
+.chat-header {
+  padding: 15px;
+  border-bottom: 1px solid #eee;
+  background: #fff;
+  border-radius: 10px 10px 0 0;
+
+  h3 {
+    margin: 0;
+    color: #1c1e21;
+    font-size: 1.1rem;
+  }
+}
+
+.chat-messages {
+  flex: 1;
+  overflow-y: auto; // ให้เลื่อนขึ้นลงได้
+  padding: 15px;
+  background-color: #fff;
+  display: flex;
+  flex-direction: column;
+  gap: 10px; // ระยะห่างระหว่างข้อความ
+}
+
+// --- Message Logic ---
+
+.message-row {
+  display: flex;
+  align-items: flex-end;
+  margin-bottom: 5px;
+
+  // 1. สไตล์ของ "คนอื่น" (Default)
+  justify-content: flex-start; // ชิดซ้าย
+
+  .avatar {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+    background-color: #ccc;
+    color: #fff;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 12px;
+    margin-right: 8px;
+    font-weight: bold;
+  }
+
+  .bubble {
+    background-color: #e4e6eb; // สีเทาแบบ Facebook
+    color: #050505;
+    padding: 8px 12px;
+    border-radius: 18px;
+    font-size: 0.95rem;
+    max-width: 70%;
+    line-height: 1.4;
+    word-wrap: break-word;
+  }
+
+  .sender-name {
+    font-size: 0.7rem;
+    color: #65676b;
+    margin-left: 10px;
+    margin-top: 2px;
+  }
+
+  // 2. สไตล์ของ "เรา" (.me)
+  &.me {
+    justify-content: flex-end; // ชิดขวา
+
+    .message-content {
+      align-items: flex-end; // จัดเนื้อหาชิดขวา
+      display: flex;
+      flex-direction: column;
+    }
+
+    .bubble {
+      background-color: #0084ff; // สีฟ้าแบบ Messenger
+      color: white;
+    }
+
+    .sender-name {
+      display: none; // ของเราไม่ต้องโชว์ชื่อ
+    }
+  }
+}
+
+.no-message {
+  text-align: center;
+  color: #ccc;
+  margin-top: 50px;
+}
+
+// --- Input Area ---
+
+.chat-input-area {
+  padding: 15px;
+  border-top: 1px solid #eee;
+  display: flex;
+  align-items: center;
+  gap: 10px;
+
+  input {
+    flex: 1;
+    padding: 10px 15px;
+    border-radius: 20px;
+    border: 1px solid #ddd;
+    outline: none;
+    background-color: #f0f2f5;
+    font-size: 0.95rem;
+
+    &:focus {
+      background-color: #fff;
+    }
+  }
+
+  button {
+    background: none;
+    border: none;
+    cursor: pointer;
+    color: #0084ff;
+    padding: 5px;
+
+    &:disabled {
+      color: #ccc;
+      cursor: not-allowed;
+    }
+
+    &:hover:not(:disabled) {
+      background-color: #f2f2f2;
+      border-radius: 50%;
+    }
+  }
+}

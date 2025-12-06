@@ -1,0 +1,45 @@
+<div class="messenger-container">
+  <div class="chat-header">
+    <h3>Global Chat</h3>
+    <small *ngIf="chatService.isConnected" style="color: green; font-weight: bold">● Online</small>
+    <small *ngIf="!chatService.isConnected" style="color: red; font-weight: bold">● Offline</small>
+  </div>
+
+  <div class="chat-messages">
+    <div
+      *ngFor="let msg of chatService.messages$ | async"
+      class="message-row"
+      [class.me]="msg.sender === currentUser"
+    >
+      <div class="avatar" *ngIf="msg.sender !== currentUser">
+        {{ msg.sender ? msg.sender.charAt(0).toUpperCase() : '?' }}
+      </div>
+
+      <div class="message-content">
+        <div class="bubble">
+          {{ msg.content }}
+        </div>
+        <div class="sender-name">{{ msg.sender }}</div>
+      </div>
+    </div>
+
+    <div *ngIf="(chatService.messages$ | async)?.length === 0" class="no-message">
+      No messages yet. Say hi! 👋
+    </div>
+  </div>
+
+  <form [formGroup]="chatFormGroup" (ngSubmit)="onSubmit()" class="chat-input-area">
+    <input
+      type="text"
+      formControlName="message"
+      placeholder="Type a message..."
+      autocomplete="off"
+    />
+
+    <button type="submit" [disabled]="chatFormGroup.invalid || !chatService.isConnected">
+      <svg viewBox="0 0 24 24" width="24" height="24" fill="currentColor">
+        <path d="M2.01 21L23 12 2.01 3 2 10l15 2-15 2z"></path>
+      </svg>
+    </button>
+  </form>
+</div>
